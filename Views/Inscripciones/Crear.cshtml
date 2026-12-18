@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Registrar Inscripción";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary mb-4">Registrar Nueva Inscripción</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <form asp-action="Crear" method="post">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Seleccionar estudiante</label>
+
+                    <select name="EstudianteId" class="form-select" required>
+                        <option value="">Seleccione un estudiante</option>
+
+                        @foreach (var estudiante in ViewBag.Estudiantes)
+                        {
+                            <option value="@estudiante.EstudianteId">
+                                @estudiante.Nombre @estudiante.Apellido
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Seleccionar curso</label>
+
+                    <select name="CursoId" class="form-select" required>
+                        <option value="">Seleccione un curso</option>
+
+                        @foreach (var curso in ViewBag.Cursos)
+                        {
+                            <option value="@curso.CursoId">
+                                @curso.Nombre
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Registrar Inscripción
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

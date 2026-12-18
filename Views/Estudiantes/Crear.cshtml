@@ -1,0 +1,71 @@
+@model GestionCursos.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Registrar Estudiante";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary mb-4">Registrar Nuevo Estudiante</h2>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <form asp-action="Crear" method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+
+                    <input asp-for="Nombre"
+                           class="form-control"
+                           placeholder="Ingrese el nombre"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Apellido</label>
+
+                    <input asp-for="Apellido"
+                           class="form-control"
+                           placeholder="Ingrese el apellido"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo electrónico</label>
+
+                    <input asp-for="Email"
+                           type="email"
+                           class="form-control"
+                           placeholder="ejemplo@gmail.com"
+                           required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha de nacimiento</label>
+
+                    <input asp-for="FechaNacimiento"
+                           type="date"
+                           class="form-control"
+                           required />
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Guardar Estudiante
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

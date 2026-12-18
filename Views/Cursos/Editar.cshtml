@@ -1,0 +1,56 @@
+@model GestionCursos.Models.Curso
+
+@{
+    ViewData["Title"] = "Editar Curso";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary mb-4">Editar Curso</h2>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <form asp-action="Editar" method="post">
+
+                <input type="hidden" asp-for="CursoId" />
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del curso</label>
+                    <input asp-for="Nombre" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripción</label>
+                    <textarea asp-for="Descripcion"
+                              class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha de inicio</label>
+                    <input asp-for="FechaInicio"
+                           type="date" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha de finalización</label>
+                    <input asp-for="FechaFin"
+                           type="date" class="form-control" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Actualizar Curso
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

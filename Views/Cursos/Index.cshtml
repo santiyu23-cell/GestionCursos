@@ -1,0 +1,92 @@
+@model List<GestionCursos.Models.Curso>
+
+@{
+    ViewData["Title"] = "Gestión de Cursos";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-primary mb-4">Gestión de Cursos</h1>
+    @if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Mensaje"]
+    </div>
+}
+    <a asp-action="Crear" class="btn btn-success mb-3">
+    + Registrar Nuevo Curso
+    </a>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Lista de Cursos Registrados</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Fecha Inicio</th>
+                        <th>Fecha Fin</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var curso in Model)
+                        {
+                            <tr>
+                                <td>@curso.CursoId</td>
+                                <td>@curso.Nombre</td>
+                                <td>@curso.Descripcion</td>
+                                <td>@curso.FechaInicio.ToString("dd/MM/yyyy")</td>
+                                <td>@curso.FechaFin.ToString("dd/MM/yyyy")</td>
+                                <td>
+    <a asp-action="Editar"
+       asp-route-id="@curso.CursoId"
+       class="btn btn-warning btn-sm">
+        Editar
+    </a>
+    <form asp-action="Eliminar" method="post"
+      style="display:inline"
+      onsubmit="return confirm('¿Estás seguro de eliminar este curso?');">
+
+    <input type="hidden" name="id" value="@curso.CursoId" />
+
+    <button type="submit" class="btn btn-danger btn-sm">
+        Eliminar
+    </button>
+
+</form>
+
+</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No existen cursos registrados.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,89 @@
+@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Gestión de Inscripciones";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-primary mb-4">Gestión de Inscripciones</h1>
+    
+    
+
+    <a asp-action="Crear" class="btn btn-success mb-3">
+        + Registrar Nueva Inscripción
+    </a>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["Mensaje"]
+        </div>
+    }
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Lista de Inscripciones</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Estudiante</th>
+                        <th>Curso</th>
+                        <th>Fecha de inscripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var inscripcion in Model)
+                        {
+                            <tr>
+                                <td>@inscripcion.Id</td>
+                                <td>@inscripcion.Estudiante</td>
+                                <td>@inscripcion.Curso</td>
+                                <td>@inscripcion.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+    <form asp-action="Eliminar"
+          method="post"
+          onsubmit="return confirm('¿Deseas eliminar esta inscripción?');">
+
+        <input type="hidden"
+               name="id"
+               value="@inscripcion.Id" />
+
+        <button type="submit" class="btn btn-danger btn-sm">
+            Eliminar
+        </button>
+
+    </form>
+</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No existen inscripciones registradas.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
